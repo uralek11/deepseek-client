@@ -1,0 +1,7 @@
+*.exe
+*.jar
+*.log
+output/
+build/
+.gradle/
+*.o

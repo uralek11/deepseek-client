@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek Launcher</title>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+:root{
+  --bg:#050912;--bg2:#09101f;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);
+  --text:#eef0ff;--muted:#8d93b5;--dim:#5d6384;--acc:#2f7bff;--acc2:#33d0ff;--cyan:var(--acc2);--acc-rgb:47,123,255;--acc2-rgb:51,208,255;--tint:#aad4ff;--ok:#34d399;--err:#fb7185;--warn:#fbbf24;
+  --grad:linear-gradient(135deg,var(--acc) 0%,var(--acc2) 100%);
+  --font:"Segoe UI Variable Text","Segoe UI","Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;overflow:hidden;user-select:none}
+input,select,button{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:rgba(var(--acc-rgb),.45)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.22);background-clip:padding-box;border:2px solid transparent}
+
+/* animated background */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(1200px 700px at 80% -10%,rgba(var(--acc-rgb),.28) 0%,transparent 60%),var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 22s ease-in-out infinite}
+.o1{width:520px;height:520px;background:rgb(var(--acc-rgb));left:-120px;top:-160px}
+.o2{width:460px;height:460px;background:rgb(var(--acc2-rgb));right:-100px;bottom:-140px;animation-delay:-8s}
+.o3{width:320px;height:320px;background:rgb(var(--acc-rgb));left:42%;top:55%;opacity:.28;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,30px) scale(1.08)}66%{transform:translate(-30px,50px) scale(.95)}}
+.grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 75%)}
+
+.app{position:relative;z-index:1;display:grid;grid-template-columns:232px 1fr;height:100%}
+/* sidebar */
+aside{display:flex;flex-direction:column;padding:22px 16px 16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border-right:1px solid var(--line);backdrop-filter:blur(24px)}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 22px}
+.brand img{width:42px;height:42px;filter:drop-shadow(0 6px 18px rgba(var(--acc-rgb),.6))}
+.brand b{display:block;font-size:16px;letter-spacing:.2px}
+.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin-top:1px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;background:transparent;border-radius:12px;color:var(--muted);cursor:pointer;text-align:left;font-weight:500;position:relative;transition:.18s}
+nav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav button:hover{background:var(--panel);color:var(--text)}
+nav button.active{background:linear-gradient(90deg,rgba(var(--acc-rgb),.22),rgba(124,92,255,.08));color:#fff;box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.25)}
+nav button.active::before{content:"";position:absolute;left:-16px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--grad)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.chip{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}.dot.busy{background:var(--warn);box-shadow:0 0 10px var(--warn);animation:pulse 1.2s infinite}.dot.err{background:var(--err);box-shadow:0 0 10px var(--err)}
+@keyframes pulse{50%{opacity:.35}}
+.ver{font-size:11px;color:var(--dim);text-align:center}
+
+main{position:relative;padding:28px 34px 24px;overflow:auto}
+.tab{display:none;animation:in .35s cubic-bezier(.2,.8,.2,1)}.tab.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:4px 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(18px);box-shadow:0 20px 50px -30px rgba(0,0,0,.7)}
+.row{display:flex;gap:14px;align-items:center}
+label.l{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:7px;font-weight:600}
+.inp{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(8,10,22,.6);padding:0 14px;outline:none;transition:.15s;user-select:text}
+.inp:focus{border-color:rgba(var(--acc-rgb),.7);box-shadow:0 0 0 4px rgba(var(--acc-rgb),.18)}
+select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238d93b5' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:30px;border-radius:22px;border:1px solid rgba(var(--acc-rgb),.22);background:linear-gradient(135deg,rgba(var(--acc-rgb),.20),rgba(var(--acc-rgb),.10) 60%,rgba(34,211,238,.08))}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(var(--acc-rgb),.35),transparent 70%)}
+.hero h2{font-size:34px;font-weight:800;letter-spacing:-.8px;background:linear-gradient(90deg,#fff,var(--tint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:6px}
+.tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tag{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:12px;color:var(--tint)}
+.play-grid{display:grid;grid-template-columns:1fr 210px;gap:16px;margin-top:16px}
+.avatar{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;box-shadow:0 8px 20px -6px rgba(var(--acc-rgb),.7)}
+.btn{height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:600;transition:.18s;display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.11);transform:translateY(-1px)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.danger:hover{background:rgba(251,113,133,.18);border-color:rgba(251,113,133,.5);color:#ffd2da}
+.play{height:100%;min-height:92px;border:0;border-radius:18px;background:var(--grad);color:#fff;font-size:20px;font-weight:800;letter-spacing:1px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 18px 40px -12px rgba(var(--acc-rgb),.75),inset 0 1px 0 rgba(255,255,255,.35);transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.play small{font-size:11px;font-weight:600;letter-spacing:.6px;opacity:.85;text-transform:none}
+.play:hover:not(:disabled){transform:translateY(-2px) scale(1.015);box-shadow:0 24px 50px -10px rgba(124,92,255,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.play::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.play:disabled{filter:saturate(.4) brightness(.8);cursor:default}.play:disabled::before{animation:none}
+.stages{display:flex;gap:6px;margin:4px 0 14px;flex-wrap:wrap}
+.stg{flex:1;min-width:84px;padding:8px 6px;text-align:center;font-size:11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--dim);font-weight:600;transition:.25s}
+.stg.done{color:var(--ok);border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.07)}
+.stg.cur{color:#fff;border-color:rgba(var(--acc-rgb),.6);background:rgba(var(--acc-rgb),.2);box-shadow:0 0 18px rgba(var(--acc-rgb),.35)}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width .4s cubic-bezier(.2,.8,.2,1);position:relative}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:slide 1.4s linear infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pmeta{display:flex;justify-content:space-between;margin-top:9px;font-size:12px;color:var(--muted)}
+.err-box{margin-top:12px;padding:11px 14px;border-radius:12px;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.35);color:#ffc9d2;font-size:13px;user-select:text}
+.console{margin-top:16px;height:150px;overflow:auto;border-radius:14px;background:rgba(4,5,12,.75);border:1px solid var(--line);padding:12px 14px;font:12px/1.55 var(--mono);color:#aab1d8;user-select:text;white-space:pre-wrap;word-break:break-all}
+.console .e{color:#ff9aa8}.console .w{color:#fbd38d}.console .g{color:#7dd3fc}
+
+/* mods */
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.drop{border:1.5px dashed rgba(var(--acc-rgb),.4);background:rgba(var(--acc-rgb),.06);border-radius:16px;padding:16px;text-align:center;color:var(--muted);margin-bottom:14px;transition:.2s}
+.drop.over{background:rgba(var(--acc-rgb),.18);border-color:var(--acc);color:#fff}
+.mod{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:9px;transition:.15s}
+.mod:hover{background:var(--panel2)}
+.mod .ic{width:38px;height:38px;border-radius:11px;background:rgba(var(--acc-rgb),.14);display:grid;place-items:center;flex:none;color:var(--tint)}
+.mod .ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mod.core .ic{background:var(--grad);color:#fff}
+.mod .nm{flex:1;min-width:0}.mod .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mod .nm span{font-size:12px;color:var(--muted)}
+.mod.off .nm b{color:var(--dim);text-decoration:line-through}
+.sw{width:44px;height:25px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:.2s;flex:none;border:0}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sw.on{background:var(--grad)}.sw.on::after{left:22px}
+.ib{width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:var(--dim);cursor:pointer;display:grid;place-items:center;transition:.15s}.ib:hover{background:rgba(251,113,133,.15);color:var(--err)}.ib svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty{padding:40px;text-align:center;color:var(--dim)}
+
+/* logs */
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line);gap:3px}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:600}
+.seg button.active{background:var(--grad);color:#fff;box-shadow:0 6px 16px -6px rgba(var(--acc-rgb),.8)}
+.logview{height:calc(100vh - 230px);min-height:260px;overflow:auto;border-radius:16px;background:rgba(4,5,12,.8);border:1px solid var(--line);padding:14px 16px;font:12px/1.6 var(--mono);color:#b4bbe0;white-space:pre-wrap;word-break:break-all;user-select:text}
+
+/* settings */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sect{margin-bottom:16px}.sect h3{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin-bottom:14px}
+.field{margin-bottom:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:rgba(255,255,255,.1);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--acc);cursor:pointer;box-shadow:0 4px 14px rgba(var(--acc-rgb),.7)}
+.ramv{float:right;color:var(--tint);font-weight:700;text-transform:none;letter-spacing:0}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.tog:last-child{border:0}.tog span{color:#d6daf8}
+.saved{position:fixed;right:26px;bottom:22px;padding:10px 16px;border-radius:12px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#a7f3d0;font-weight:600;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:9}.saved.show{opacity:1;transform:none}
+.folders{display:flex;gap:10px;flex-wrap:wrap}
+.path{font:12px var(--mono);color:var(--muted);margin-top:10px;word-break:break-all;user-select:text}
+@media(max-width:900px){.app{grid-template-columns:72px 1fr}.brand div,nav button span,.side-foot .chip span,.ver{display:none}.play-grid,.grid2{grid-template-columns:1fr}}
+
+/* v2 polish */
+.hero{display:flex;align-items:center;gap:26px;padding:30px 32px}
+.hlogo{width:112px;height:112px;flex:none;filter:drop-shadow(0 14px 34px rgba(var(--acc-rgb),.75));animation:bob 6s ease-in-out infinite;position:relative;z-index:1}
+@keyframes bob{50%{transform:translateY(-7px) rotate(1.5deg)}}
+.hbody{position:relative;z-index:1}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.tile{padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);transition:.2s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-2px);border-color:rgba(var(--acc-rgb),.4)}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
+.tile .tl{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:600}
+.tile b{display:block;margin-top:5px;font-size:18px;font-weight:700;letter-spacing:-.2px}
+.card,.tile,.mod{--mx:50%;--my:0%}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(var(--acc-rgb),.12),transparent 70%);pointer-events:none}
+.card{position:relative}
+.play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.play #playTxt{display:flex;align-items:center;gap:10px}
+.play #playTxt::before{content:"";width:0;height:0;border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
+.play.busy #playTxt::before{display:none}
+nav button.active svg{filter:drop-shadow(0 0 6px rgba(var(--acc-rgb),.8))}
+.mod{backdrop-filter:blur(14px)}
+.mod:hover{transform:translateX(3px)}
+h1{background:linear-gradient(90deg,#fff,var(--tint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:38px}
+.stg{position:relative}.stg.done::after{content:"✓";margin-left:5px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.hlogo{width:80px;height:80px}}
+
+/* v3: ocean theme, logo tile */
+.brand img{border-radius:12px;width:44px;height:44px;filter:drop-shadow(0 6px 18px rgba(var(--acc-rgb),.55))}
+.hlogo{width:128px;height:128px;border-radius:30px;filter:drop-shadow(0 18px 40px rgba(var(--acc2-rgb),.6));box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.hero{background:linear-gradient(120deg,rgba(var(--acc-rgb),.22),rgba(var(--acc2-rgb),.08) 60%,transparent),var(--panel)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(var(--acc2-rgb),.28),transparent 65%);pointer-events:none}
+.tile::before{background:var(--grad)}
+.quick{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.quick button{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-weight:500;transition:.18s}
+.quick button:hover{color:var(--text);border-color:rgba(var(--acc-rgb),.5);background:rgba(var(--acc-rgb),.12);transform:translateY(-1px)}
+.stopbtn{width:100%;margin-top:10px;padding:11px;border-radius:14px;border:1px solid rgba(251,113,133,.4);background:rgba(251,113,133,.12);color:#fecdd3;font-weight:600;cursor:pointer;transition:.18s}
+.stopbtn:hover{background:rgba(251,113,133,.22)}
+.play{background:var(--grad)!important;box-shadow:0 16px 44px rgba(32,120,255,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.play:hover:not(:disabled){box-shadow:0 20px 56px rgba(var(--acc2-rgb),.6),inset 0 1px 0 rgba(255,255,255,.4)!important}
+h1{background:linear-gradient(90deg,#fff,var(--tint));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* themes */
+:root[data-theme=purple]{--acc:#8b5cf6;--acc2:#e879f9;--acc-rgb:139,92,246;--acc2-rgb:232,121,249;--tint:#dcc8ff;--bg:#09060f;--bg2:#0e0a1c}
+:root[data-theme=black]{--acc:#9ca3af;--acc2:#e5e7eb;--acc-rgb:140,146,158;--acc2-rgb:229,231,235;--tint:#e5e7eb;--bg:#040404;--bg2:#0a0a0a;--panel:rgba(255,255,255,.04)}
+:root[data-theme=black] .orb{opacity:.18}
+:root[data-theme=black] .play{color:#0b0b0b}
+:root[data-theme=black] .play #playTxt::before{border-left-color:#0b0b0b}
+:root[data-theme=custom]{--bg:#06070d}
+/* animated background */
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--acc2-rgb),.16),transparent 65%);transform:translate(-50%,-50%);left:60%;top:40%;transition:left .6s ease-out,top .6s ease-out}
+body.noanim #fx,body.noanim .glow{display:none}
+body.noanim .orb{animation:none}
+/* crash card */
+.crash{margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(251,113,133,.4);background:linear-gradient(120deg,rgba(251,113,133,.14),rgba(251,113,133,.04)),var(--panel);backdrop-filter:blur(18px)}
+.crash h3{font-size:16px;color:#fecdd3;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.crash p{color:var(--text);line-height:1.5;margin-bottom:6px}.crash p b{color:#fda4af;font-weight:600}
+.crash pre{margin-top:10px;max-height:170px;overflow:auto;font:12px/1.5 var(--mono);color:var(--muted);background:rgba(0,0,0,.35);border-radius:12px;padding:10px 12px;white-space:pre-wrap;user-select:text}
+.crash .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.crash details summary{cursor:pointer;color:var(--muted);margin-top:8px;font-size:12px}
+/* ram + themes in settings */
+.ramhint{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--acc-rgb),.10);border:1px solid rgba(var(--acc-rgb),.25);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.ramhint b{color:var(--text)}
+.themes{display:flex;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+.theme{width:92px;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--muted);font-size:12px;text-align:center;transition:.18s}
+.theme i{display:block;height:34px;border-radius:9px;margin-bottom:6px}
+.theme.active{border-color:rgba(var(--acc-rgb),.9);color:var(--text);box-shadow:0 0 0 2px rgba(var(--acc-rgb),.25)}
+.theme:hover{transform:translateY(-2px)}
+.colors{display:flex;gap:14px;align-items:center;margin-bottom:6px;color:var(--muted);font-size:12.5px}
+.colors input[type=color]{width:44px;height:30px;border:0;border-radius:8px;background:none;cursor:pointer;vertical-align:middle;margin-left:6px}
+.jarinfo{font-size:12.5px;color:var(--muted);line-height:1.6;word-break:break-all}.jarinfo b{color:var(--text)}
+/* mini mode */
+.minibar{display:none}
+body.mini .app{grid-template-columns:1fr}
+body.mini aside,body.mini .hero,body.mini .tiles,body.mini .quick,body.mini .stages,body.mini #mini,body.mini .grid2,body.mini #tab-mods,body.mini #tab-logs,body.mini #tab-settings{display:none!important}
+body.mini main{padding:14px 16px;overflow:hidden}
+body.mini .minibar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+body.mini .minibar img{width:34px;height:34px;border-radius:10px}
+body.mini .minibar b{flex:1;font-size:15px}
+body.mini .play-grid{grid-template-columns:1fr;gap:10px}
+body.mini .play{min-height:84px;border-radius:18px}
+body.mini #progCard{margin-top:10px;padding:12px 14px}
+body.mini .crash{margin-top:10px;padding:12px 14px}
+body.mini .crash pre,body.mini .crash details{display:none}
+.minibar button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;padding:6px 10px;cursor:pointer}
+.sidebtn{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-weight:500;transition:.18s}
+.sidebtn:hover{color:var(--text);border-color:rgba(var(--acc-rgb),.5)}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grain"></div><div class="glow" id="glow"></div><canvas id="fx"></canvas></div>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <img src="logo.png" alt="">
+      <div><b>DeepSeek</b><span>Launcher</span></div>
+    </div>
+    <nav>
+      <button data-tab="play" class="active"><svg viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></svg><span data-i="nav_play"></span></button>
+      <button data-tab="mods"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg><span data-i="nav_mods"></span></button>
+      <button data-tab="logs"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.500 9h7M8.500 13h7M8.500 17h4"/></svg><span data-i="nav_logs"></span></button>
+      <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.400 15a1.700 1.700 0 00.3 1.800l.1.100a2 2 0 11-2.800 2.800l-.1-.1a1.700 1.700 0 00-1.800-.3 1.700 1.700 0 00-1 1.500V21a2 2 0 11-4 0v-.1a1.700 1.700 0 00-1.100-1.500 1.700 1.700 0 00-1.800.3l-.1.100a2 2 0 11-2.800-2.800l.1-.1a1.700 1.700 0 00.3-1.800 1.700 1.700 0 00-1.500-1H3a2 2 0 110-4h.1a1.700 1.700 0 001.500-1.100 1.700 1.700 0 00-.3-1.800l-.1-.1a2 2 0 112.800-2.800l.1.100a1.700 1.700 0 001.800.3H9a1.700 1.700 0 001-1.500V3a2 2 0 114 0v.1a1.700 1.700 0 001 1.500 1.700 1.700 0 001.800-.3l.1-.1a2 2 0 112.800 2.800l-.1.100a1.700 1.700 0 00-.3 1.800V9a1.700 1.700 0 001.500 1H21a2 2 0 110 4h-.1a1.700 1.700 0 00-1.500 1z"/></svg><span data-i="nav_settings"></span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="sidebtn" id="miniBtn">▭ <span data-i="mini"></span></button>
+      <div class="chip"><i class="dot" id="sdot"></i><span id="stxt">…</span></div>
+      <div class="ver">v<span id="ver"></span></div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PLAY -->
+    <section class="tab active" id="tab-play">
+      <div class="minibar"><img src="logo.png" alt=""><b>DeepSeek Client</b><button id="miniOff">⤢</button></div>
+      <div class="hero">
+        <img class="hlogo" src="logo.png" alt="">
+        <div class="hbody">
+          <h2>DeepSeek Client</h2>
+          <p data-i="hero_sub"></p>
+          <div class="tags"><span class="tag" id="tagMc">Minecraft</span><span class="tag" id="tagFab">Fabric</span><span class="tag" data-i="tag_java"></span><span class="tag" data-i="tag_offline"></span></div>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><span class="tl" data-i="t_game"></span><b id="tileMc">—</b></div>
+        <div class="tile"><span class="tl">Fabric</span><b id="tileFab">—</b></div>
+        <div class="tile"><span class="tl" data-i="t_ram"></span><b id="tileRam">—</b></div>
+        <div class="tile"><span class="tl" data-i="t_mods"></span><b id="tileMods">—</b></div>
+      </div>
+      <div class="quick">
+        <button data-open="mods">📁 <span data-i="q_mods"></span></button>
+        <button data-open="logs">📜 <span data-i="q_logs"></span></button>
+        <button data-open="data">⚙ <span data-i="q_data"></span></button>
+        <button data-open="root">🏠 <span data-i="q_root"></span></button>
+      </div>
+      <div class="play-grid">
+        <div class="card">
+          <div class="row" style="margin-bottom:14px"><div class="avatar" id="avatar">P</div>
+            <div style="flex:1"><label class="l" data-i="nick"></label><input class="inp" id="nick" maxlength="16" spellcheck="false" autocomplete="off"></div></div>
+          <div class="grid2">
+            <div><label class="l" data-i="mcver"></label><input class="inp" id="mcv" spellcheck="false"></div>
+            <div><label class="l" data-i="server_opt"></label><input class="inp" id="srv" placeholder="play.example.com" spellcheck="false"></div>
+          </div>
+        </div>
+        <button class="play" id="playBtn"><span id="playTxt">PLAY</span><small id="playSub"></small></button>
+      </div>
+      <div class="crash" id="crashCard" style="display:none">
+        <h3>⚠ <span id="crTitle"></span></h3>
+        <p><b data-i="cr_cause"></b> <span id="crCause"></span></p>
+        <p><b data-i="cr_fix"></b> <span id="crFix"></span></p>
+        <details><summary data-i="cr_tech"></summary><pre id="crDetail"></pre></details>
+        <div class="acts"><button class="btn" id="crCopy" data-i="cr_copy"></button><button class="btn" id="crOpen" data-i="cr_open"></button><button class="btn" id="crClose" data-i="cr_close"></button></div>
+      </div>
+      <div class="card" style="margin-top:16px" id="progCard">
+        <div class="stages" id="stages"></div>
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="pmeta"><span id="pmsg">—</span><span id="ppct">0%</span></div>
+        <div class="err-box" id="perr" style="display:none"></div>
+        <div style="margin-top:12px;display:none" id="stopRow"><button class="stopbtn" id="stopBtn" data-i="stop"></button></div>
+        <div style="margin-top:12px;display:none" id="cancelRow"><button class="btn danger" id="cancelBtn" data-i="cancel"></button></div>
+        <div class="console" id="mini"></div>
+      </div>
+    </section>
+
+    <!-- MODS -->
+    <section class="tab" id="tab-mods">
+      <h1 data-i="mods_title"></h1><p class="sub" data-i="mods_sub"></p>
+      <div class="toolbar">
+        <button class="btn" id="addMod"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i="add_mod"></span></button>
+        <button class="btn" data-open="mods"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span data-i="open_folder"></span></button>
+        <input type="file" id="modFile" accept=".jar" multiple hidden>
+      </div>
+      <div class="drop" id="drop" data-i="drop"></div>
+      <div id="modList"></div>
+    </section>
+
+    <!-- LOGS -->
+    <section class="tab" id="tab-logs">
+      <h1 data-i="logs_title"></h1><p class="sub" data-i="logs_sub"></p>
+      <div class="toolbar">
+        <div class="seg"><button class="active" data-log="game" data-i="log_game"></button><button data-log="launcher" data-i="log_launcher"></button></div>
+        <span style="flex:1"></span>
+        <button class="btn" data-open="logs"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span data-i="open_folder"></span></button>
+        <button class="btn" id="copyLog"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span data-i="copy"></span></button>
+        <button class="btn danger" id="clearLog"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg><span data-i="clear"></span></button>
+      </div>
+      <div class="logview" id="logview"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab" id="tab-settings">
+      <h1 data-i="set_title"></h1><p class="sub" data-i="set_sub"></p>
+      <div class="grid2">
+        <div>
+          <div class="card sect"><h3 data-i="set_perf"></h3>
+            <div class="field"><label class="l"><span data-i="ram"></span><span class="ramv" id="ramv"></span></label><input type="range" id="ram" min="1024" step="256"></div>
+            <div class="ramhint"><span><b id="ramRec"></b><br><span id="ramWhy"></span></span><button class="btn" id="ramApply" data-i="ram_apply"></button></div>
+            <div class="tog" style="margin-top:10px"><span data-i="ram_auto"></span><button class="sw" id="autoRam"></button></div>
+            <div class="tog" style="margin-top:10px"><span data-i="opt_jvm"></span><button class="sw" id="optJvm"></button></div>
+            <div class="field" style="margin-top:12px"><label class="l" data-i="java"></label><input class="inp" id="java" placeholder="auto" spellcheck="false"></div>
+            <div class="field" style="margin:0"><label class="l" data-i="jvm"></label><input class="inp" id="jvm" placeholder="-XX:+UseG1GC" spellcheck="false"></div>
+          </div>
+          <div class="card sect"><h3 data-i="set_game"></h3>
+            <div class="grid2"><div class="field"><label class="l" data-i="mcver"></label><input class="inp" id="s_mcv" spellcheck="false"></div>
+            <div class="field"><label class="l" data-i="loader"></label><input class="inp" id="loader" placeholder="0.19.5 / auto" spellcheck="false"></div></div>
+            <div class="grid2"><div class="field" style="margin:0"><label class="l" data-i="width"></label><input class="inp" id="w" type="number"></div>
+            <div class="field" style="margin:0"><label class="l" data-i="height"></label><input class="inp" id="h" type="number"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card sect"><h3 data-i="set_look"></h3>
+            <div class="themes" id="themes">
+              <div class="theme" data-th="ocean"><i style="background:linear-gradient(135deg,#2f7bff,#33d0ff)"></i><span data-i="th_blue"></span></div>
+              <div class="theme" data-th="purple"><i style="background:linear-gradient(135deg,#8b5cf6,#e879f9)"></i><span data-i="th_purple"></span></div>
+              <div class="theme" data-th="black"><i style="background:linear-gradient(135deg,#27272a,#d4d4d8)"></i><span data-i="th_black"></span></div>
+              <div class="theme" data-th="custom"><i id="thCustom"></i><span data-i="th_custom"></span></div>
+            </div>
+            <div class="colors" id="customColors"><label><span data-i="c_main"></span><input type="color" id="c1"></label><label><span data-i="c_second"></span><input type="color" id="c2"></label></div>
+            <div class="tog"><span data-i="anim_bg"></span><button class="sw" id="anim"></button></div>
+          </div>
+          <div class="card sect"><h3 data-i="set_launcher"></h3>
+            <div class="tog"><span data-i="fullscreen"></span><button class="sw" id="fs"></button></div>
+            <div class="tog"><span data-i="close_launch"></span><button class="sw" id="cl"></button></div>
+            <div class="tog"><span data-i="language"></span><div class="seg"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div>
+          </div>
+          <div class="card sect"><h3 data-i="set_client"></h3><div class="jarinfo" id="jarInfo">…</div></div>
+          <div class="card sect"><h3 data-i="set_files"></h3>
+            <div class="folders">
+              <button class="btn" data-open="root"><span data-i="f_root"></span></button><button class="btn" data-open="mods"><span data-i="f_mods"></span></button>
+              <button class="btn" data-open="logs"><span data-i="f_logs"></span></button><button class="btn" data-open="data"><span data-i="f_data"></span></button>
+            </div><div class="path" id="rootPath"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="saved" id="saved"></div>
+
+<script>
+const I={ru:{nav_play:"Играть",nav_mods:"Моды",nav_logs:"Логи",nav_settings:"Настройки",hero_sub:"Собственный лаунчер с отдельной файловой системой: моды, логи и данные клиента — всё в одной папке.",tag_java:"Java 25",tag_offline:"Офлайн-аккаунт",nick:"Никнейм",mcver:"Версия Minecraft",server_opt:"Автоподключение к серверу",cancel:"Отменить",
+ opened:"Папка открыта",stop:"Остановить игру",q_mods:"Папка mods",q_logs:"Логи",q_data:"Данные клиента",q_root:"Корень",t_game:"Игра",t_ram:"Память",t_mods:"Моды",no_log:"Лог пока пуст — запусти игру",mods_title:"Моды",mods_sub:"Файлы из папки mods. Клиент DeepSeek подхватывается автоматически.",add_mod:"Добавить мод",open_folder:"Открыть папку",drop:"Перетащи .jar файлы сюда, чтобы добавить моды",no_mods:"Модов пока нет. Они появятся после первого запуска.",core:"Клиент",
+ logs_title:"Логи",logs_sub:"Журнал игры (logs/latest.log) и лаунчера.",log_game:"Игра",log_launcher:"Лаунчер",copy:"Копировать",clear:"Очистить",copied:"Скопировано",
+ set_title:"Настройки",set_sub:"Изменения сохраняются автоматически.",set_perf:"Производительность",ram:"Оперативная память",java:"Путь к Java (пусто = авто)",jvm:"Доп. JVM-аргументы",set_game:"Игра",loader:"Fabric Loader",width:"Ширина окна",height:"Высота окна",set_launcher:"Лаунчер",fullscreen:"Полноэкранный режим",close_launch:"Закрывать лаунчер после запуска",language:"Язык",set_files:"Файловая система",f_root:"Корень",f_mods:"mods",f_logs:"logs",f_data:"data",saved:"Сохранено",
+ play:"ИГРАТЬ",playing:"ИГРА ЗАПУЩЕНА",preparing:"ПОДГОТОВКА…",st_idle:"Готов",st_busy:"Подготовка",st_run:"Игра запущена",st_err:"Ошибка",
+ stages:{java:"Java",minecraft:"Minecraft",fabric:"Fabric",libraries:"Библиотеки",assets:"Ресурсы",mods:"Моды",launch:"Запуск"},ready:"Готово к запуску",cancelled:"Отменено"},
+en:{nav_play:"Play",nav_mods:"Mods",nav_logs:"Logs",nav_settings:"Settings",hero_sub:"A custom launcher with its own file system: mods, logs and client data live in a single folder.",tag_java:"Java 25",tag_offline:"Offline account",nick:"Nickname",mcver:"Minecraft version",server_opt:"Auto-connect to server",cancel:"Cancel",
+ opened:"Folder opened",stop:"Stop game",q_mods:"Mods folder",q_logs:"Logs",q_data:"Client data",q_root:"Root",t_game:"Game",t_ram:"Memory",t_mods:"Mods",no_log:"Log is empty — launch the game first",mods_title:"Mods",mods_sub:"Files from the mods folder. DeepSeek Client is picked up automatically.",add_mod:"Add mod",open_folder:"Open folder",drop:"Drop .jar files here to add mods",no_mods:"No mods yet. They appear after the first launch.",core:"Client",
+ logs_title:"Logs",logs_sub:"Game log (logs/latest.log) and launcher log.",log_game:"Game",log_launcher:"Launcher",copy:"Copy",clear:"Clear",copied:"Copied",
+ set_title:"Settings",set_sub:"Changes are saved automatically.",set_perf:"Performance",ram:"Memory",java:"Java path (empty = auto)",jvm:"Extra JVM arguments",set_game:"Game",loader:"Fabric Loader",width:"Window width",height:"Window height",set_launcher:"Launcher",fullscreen:"Fullscreen",close_launch:"Close launcher after start",language:"Language",set_files:"File system",f_root:"Root",f_mods:"mods",f_logs:"logs",f_data:"data",saved:"Saved",
+ play:"PLAY",playing:"GAME RUNNING",preparing:"PREPARING…",st_idle:"Ready",st_busy:"Preparing",st_run:"Game running",st_err:"Error",
+ stages:{java:"Java",minecraft:"Minecraft",fabric:"Fabric",libraries:"Libraries",assets:"Assets",mods:"Mods",launch:"Launch"},ready:"Ready to launch",cancelled:"Cancelled"}};
+Object.assign(I.ru,{opt_jvm:"Оптимизация запуска (G1, кэш классов, графика)",mini:"Мини-режим",set_look:"Оформление",th_blue:"Синяя",th_purple:"Фиолетовая",th_black:"Чёрная",th_custom:"Свои цвета",c_main:"Основной",c_second:"Дополнительный",anim_bg:"Анимированный фон",ram_apply:"Применить",ram_auto:"Умная память (подбирать при запуске)",ram_rec:"Рекомендуется",set_client:"Клиент (jar)",cr_cause:"Причина:",cr_fix:"Что делать:",cr_tech:"Технические подробности",cr_copy:"Копировать отчёт",cr_open:"Папка crash-reports",cr_close:"Закрыть",jar_none:"Клиент ещё не установлен. Лаунчер найдёт deepseek-client-*.jar сам (рядом с exe, в папке проекта, на рабочем столе, в загрузках) или добавьте его во вкладке «Моды».",jar_inst:"Установлен",jar_found:"Найден на ПК",jar_emb:"Встроен в этот exe",jar_same:"Лаунчер возьмёт самый свежий jar при каждом запуске, где бы ни лежал exe."});
+Object.assign(I.en,{opt_jvm:"Launch optimisation (G1, class cache, video)",mini:"Mini mode",set_look:"Appearance",th_blue:"Blue",th_purple:"Purple",th_black:"Black",th_custom:"Custom",c_main:"Main",c_second:"Second",anim_bg:"Animated background",ram_apply:"Apply",ram_auto:"Smart memory (pick at launch)",ram_rec:"Recommended",set_client:"Client (jar)",cr_cause:"Cause:",cr_fix:"What to do:",cr_tech:"Technical details",cr_copy:"Copy report",cr_open:"crash-reports folder",cr_close:"Close",jar_none:"The client is not installed yet. The launcher finds deepseek-client-*.jar itself (next to the exe, in the project folder, Desktop, Downloads) or add it in the Mods tab.",jar_inst:"Installed",jar_found:"Found on this PC",jar_emb:"Built into this exe",jar_same:"The launcher takes the newest jar on every start, wherever the exe is."});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S=null,st=null,lang="ru",logSrc="game",logNext=0,saveT=null,stages=[];
+const t=k=>(I[lang][k]??k);
+const api=(p,o)=>fetch("/api/"+p,o).then(r=>r.json());
+const post=(p,b)=>api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+function applyLang(){document.documentElement.lang=lang;$$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$$("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));buildStages();renderStatus();renderMods()}
+function buildStages(){$("#stages").innerHTML=stages.map(s=>`<div class="stg" data-s="${s}">${I[lang].stages[s]||s}</div>`).join("")}
+function mb(n){return(n/1048576).toFixed(1)+" MB"}
+function toast(m,bad){const e=$("#saved");e.textContent=(bad?"✕ ":"✓ ")+m;e.style.borderColor=bad?"rgba(251,113,133,.6)":"";e.style.color=bad?"#fecdd3":"";e.style.background=bad?"rgba(251,113,133,.14)":"";e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),bad?3500:1400)}
+
+/* tabs */
+$$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.classList.toggle("active",x===b));$$(".tab").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));if(b.dataset.tab==="mods")loadMods();if(b.dataset.tab==="settings")loadJar();if(b.dataset.tab==="logs")loadLog()});
+$$("[data-open]").forEach(b=>b.onclick=async()=>{try{await api("open?what="+b.dataset.open);toast(t("opened"))}catch(e){toast(String(e),true)}});
+
+/* settings */
+function fillSettings(){const s=S.settings;$("#nick").value=s.nick;$("#avatar").textContent=(s.nick[0]||"P").toUpperCase();$("#mcv").value=s.mcVersion;$("#s_mcv").value=s.mcVersion;$("#srv").value=s.server||"";
+ const r=$("#ram");r.max=Math.max(2048,Math.floor(S.totalRamMB*.75/256)*256);r.value=s.ramMB;$("#ramv").textContent=(s.ramMB/1024).toFixed(1)+" GB";
+ $("#java").value=s.javaPath||"";$("#jvm").value=s.jvmArgs||"";$("#loader").value=s.loader;$("#w").value=s.width;$("#h").value=s.height;
+ $("#fs").classList.toggle("on",s.fullscreen);$("#cl").classList.toggle("on",s.closeOnLaunch);$("#rootPath").textContent=S.root;$("#anim").classList.toggle("on",!s.animOff);applyTheme(s);renderRam();$("#tagMc").textContent="Minecraft "+s.mcVersion;$("#tagFab").textContent="Fabric "+s.loader;fillTiles(s)}
+function fillTiles(s){$("#tileMc").textContent=s.mcVersion;$("#tileFab").textContent=s.loader;$("#tileRam").textContent=(s.ramMB/1024).toFixed(1)+" GB"}
+function collect(){const s={...S.settings};s.nick=$("#nick").value.trim();s.mcVersion=($("#mcv").value||$("#s_mcv").value).trim();s.server=$("#srv").value.trim();s.ramMB=+$("#ram").value;s.javaPath=$("#java").value.trim();s.jvmArgs=$("#jvm").value;s.loader=$("#loader").value.trim();s.width=+$("#w").value;s.height=+$("#h").value;s.fullscreen=$("#fs").classList.contains("on");s.closeOnLaunch=$("#cl").classList.contains("on");s.lang=lang;return s}
+function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(async()=>{const c=collect();if(!/^[A-Za-z0-9_]{3,16}$/.test(c.nick))c.nick=S.settings.nick;const r=await post("settings",c);if(!r.error){S.settings=r;$("#tagMc").textContent="Minecraft "+r.mcVersion;$("#tagFab").textContent="Fabric "+r.loader;fillTiles(r);toast(t("saved"))}},450)}
+["nick","mcv","srv","java","jvm","loader","w","h"].forEach(id=>$("#"+id).addEventListener("input",()=>{if(id==="mcv")$("#s_mcv").value=$("#mcv").value;if(id==="nick")$("#nick").style.borderColor=/^[A-Za-z0-9_]{3,16}$/.test($("#nick").value)?"":"rgba(251,113,133,.7)";if(id==="nick")$("#avatar").textContent=($("#nick").value[0]||"P").toUpperCase();scheduleSave()}));
+$("#s_mcv").addEventListener("input",()=>{$("#mcv").value=$("#s_mcv").value;scheduleSave()});
+$("#ram").addEventListener("input",()=>{$("#ramv").textContent=($("#ram").value/1024).toFixed(1)+" GB";scheduleSave()});
+["fs","cl"].forEach(id=>$("#"+id).onclick=e=>{e.target.classList.toggle("on");scheduleSave()});
+$$("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();scheduleSave()});
+
+/* play */
+$("#playBtn").onclick=async()=>{if(!/^[A-Za-z0-9_]{3,16}$/.test($("#nick").value.trim())){showErr(lang==="ru"?"Ник: 3-16 символов, только латиница, цифры и _":"Nickname: 3-16 chars, letters, digits and _ only");$("#nick").focus();return}const r=await post("settings",collect());if(!r.error)S.settings=r;const x=await post("launch");if(x.error)showErr(x.error)};
+$("#cancelBtn").onclick=()=>post("cancel");
+$("#stopBtn").onclick=async()=>{await post("stop");setTimeout(poll,600)};
+function showErr(m){const e=$("#perr");e.style.display=m?"block":"none";e.textContent=m||""}
+function renderStatus(){if(!st)return;const b=st.busy,run=st.running;
+ $("#playBtn").disabled=b||run;$("#playBtn").classList.toggle("busy",b||run);$("#playTxt").textContent=run?t("playing"):b?t("preparing"):t("play");$("#playSub").textContent=run?("PID "+st.pid):b?"":"Minecraft "+(S?S.settings.mcVersion:"")+" · Fabric";
+ renderCrash(st.crash);if(st.quit){try{window.close()}catch(e){}}$("#cancelRow").style.display=b?"block":"none";$("#stopRow").style.display=run?"block":"none";showErr(st.crash?"":st.error);
+ const idx=stages.indexOf(st.stage);$$(".stg").forEach((e,i)=>{e.classList.toggle("done",run||(b&&i<idx)||(!b&&!st.error&&st.percent>=100));e.classList.toggle("cur",b&&i===idx)});
+ const pct=Math.round(run?100:st.percent||0);$("#pbar").style.width=pct+"%";$("#ppct").textContent=pct+"%";
+ $("#pmsg").textContent=run?t("st_run"):b?((I[lang].stages[st.stage]||"")+(st.message?" — "+st.message:"")):st.message==="cancelled"?t("cancelled"):t("ready");
+ $("#sdot").className="dot "+(st.error?"err":run?"ok":b?"busy":"");$("#stxt").textContent=st.error?t("st_err"):run?t("st_run"):b?t("st_busy"):t("st_idle")}
+function colorize(l){const e=l.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));if(/ERROR|Exception|crash/i.test(l))return`<span class="e">${e}</span>`;if(/WARN/i.test(l))return`<span class="w">${e}</span>`;if(/^===|^Java|^Profile|Starting/.test(l))return`<span class="g">${e}</span>`;return e}
+async function poll(){try{S=S||await api("state");const x=await api("state");S.status=x.status;st=x.status;renderStatus();
+ const lg=await api("log?since="+logNext);if(lg.lines.length){const m=$("#mini"),near=m.scrollTop+m.clientHeight>m.scrollHeight-30;m.insertAdjacentHTML("beforeend",lg.lines.map(colorize).join("\n")+"\n");while(m.childNodes.length>400)m.removeChild(m.firstChild);if(near)m.scrollTop=m.scrollHeight}logNext=lg.next}catch(e){}}
+setInterval(poll,700);setInterval(()=>api("ping").catch(()=>{}),2000);
+
+/* mods */
+let mods=[];
+const jarIc='<svg viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg>';
+const delIc='<svg viewBox="0 0 24 24"><path d="M4 7h16M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
+async function loadMods(){try{const r=await api("mods");mods=Array.isArray(r)?r:[]}catch(e){mods=[]}renderMods();const tm=$("#tileMods");if(tm)tm.textContent=mods.filter(m=>m.enabled).length+" / "+mods.length}
+function renderMods(){const el=$("#modList");if(!el)return;if(!mods.length){el.innerHTML=`<div class="empty">${t("no_mods")}</div>`;return}
+ el.innerHTML=mods.map((m,i)=>`<div class="mod ${m.core?"core":""} ${m.enabled?"":"off"}"><div class="ic">${jarIc}</div><div class="nm"><b>${m.name.replace(".disabled","")}</b><span>${mb(m.size)}${m.core?" · "+t("core"):""}</span></div><button class="sw ${m.enabled?"on":""}" data-t="${i}"></button>${m.core?"":`<button class="ib" data-d="${i}">${delIc}</button>`}</div>`).join("");
+ el.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{try{const r=await post("mods/toggle",{name:mods[b.dataset.t].name});if(r&&r.error)toast(r.error,true);await loadMods()}catch(e){toast(String(e),true)}});
+ el.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(confirm(mods[b.dataset.d].name+"?")){try{const r=await post("mods/delete",{name:mods[b.dataset.d].name});if(r&&r.error)toast(r.error,true);await loadMods()}catch(e){toast(String(e),true)}}})}
+async function upload(files){for(const f of files){if(!/\.jar$/i.test(f.name))continue;const r=await fetch("/api/mods/upload?name="+encodeURIComponent(f.name),{method:"POST",body:f}).then(r=>r.json());if(r&&r.error)toast(r.error,true)}await loadMods()}
+$("#addMod").onclick=()=>$("#modFile").click();$("#modFile").onchange=e=>upload(e.target.files);
+const dz=$("#drop");["dragenter","dragover"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")}));["dragleave","drop"].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")}));document.addEventListener("drop",e=>upload(e.dataTransfer.files));
+
+/* logs */
+$$("[data-log]").forEach(b=>b.onclick=()=>{logSrc=b.dataset.log;$$("[data-log]").forEach(x=>x.classList.toggle("active",x===b));loadLog(true)});
+async function loadLog(force){if(!$("#tab-logs").classList.contains("active"))return;const txt=await fetch("/api/logfile?name="+logSrc).then(r=>r.text());const v=$("#logview"),near=v.scrollTop+v.clientHeight>v.scrollHeight-40;if(force||v._t!==txt){v._t=txt;v.innerHTML=txt.trim()?txt.split("\n").map(colorize).join("\n"):'<span class="w">'+t("no_log")+"</span>";if(near||force)v.scrollTop=v.scrollHeight}}
+setInterval(()=>loadLog(false),1500);
+$("#copyLog").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#logview").textContent).then(()=>toast(t("copied")))};
+$("#clearLog").onclick=async()=>{if(logSrc==="game"){await api("logfile/clear",{method:"POST"});loadLog(true)}else{$("#logview").textContent=""}};
+
+
+/* ===== themes ===== */
+const PRESET={ocean:["#2f7bff","#33d0ff"],purple:["#8b5cf6","#e879f9"],black:["#9ca3af","#e5e7eb"]};
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(",");
+function applyTheme(s){const r=document.documentElement,th=s.theme||"ocean";r.dataset.theme=th;
+ for(const v of["--acc","--acc2","--acc-rgb","--acc2-rgb","--tint"])r.style.removeProperty(v);
+ if(th==="custom"){const a=s.accent||"#2f7bff",b=s.accent2||"#33d0ff";r.style.setProperty("--acc",a);r.style.setProperty("--acc2",b);r.style.setProperty("--acc-rgb",hex2rgb(a));r.style.setProperty("--acc2-rgb",hex2rgb(b));r.style.setProperty("--tint",b)}
+ $$(".theme").forEach(e=>e.classList.toggle("active",e.dataset.th===th));$("#customColors").style.display=th==="custom"?"flex":"none";
+ $("#thCustom").style.background=`linear-gradient(135deg,${s.accent||"#2f7bff"},${s.accent2||"#33d0ff"})`;$("#c1").value=s.accent||"#2f7bff";$("#c2").value=s.accent2||"#33d0ff";
+ document.body.classList.toggle("noanim",!!s.animOff);fx.colors()}
+$$(".theme").forEach(e=>e.onclick=()=>{S.settings.theme=e.dataset.th;applyTheme(S.settings);scheduleSave()});
+["c1","c2"].forEach(id=>$("#"+id).addEventListener("input",()=>{S.settings.accent=$("#c1").value;S.settings.accent2=$("#c2").value;applyTheme(S.settings);scheduleSave()}));
+$("#anim").onclick=e=>{e.target.classList.toggle("on");S.settings.animOff=!e.target.classList.contains("on");applyTheme(S.settings);scheduleSave()};
+
+/* ===== animated background: particles + gradient orbs + cursor glow ===== */
+const fx=(()=>{const c=$("#fx"),g=c.getContext("2d");let W=0,H=0,P=[],rgb=[47,123,255],rgb2=[51,208,255],raf=0;
+ function size(){W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.min(90,Math.floor(W*H/16000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25-.05,r:Math.random()*1.8+.6,a:Math.random()*.5+.2,t:Math.random()*6}))}
+ function colors(){const cs=getComputedStyle(document.documentElement);rgb=cs.getPropertyValue("--acc-rgb").split(",").map(Number);rgb2=cs.getPropertyValue("--acc2-rgb").split(",").map(Number)}
+ let last=0;function frame(ts){raf=requestAnimationFrame(frame);if(document.hidden||document.body.classList.contains("noanim")||(typeof st!=="undefined"&&st&&st.running))return;if(ts-last<33)return;last=ts;g.clearRect(0,0,W,H);
+  for(let i=0;i<P.length;i++){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.t+=.02;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+   const tw=.6+.4*Math.sin(p.t),col=i%3?rgb:rgb2;g.fillStyle=`rgba(${col},${p.a*tw})`;g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill();
+   for(let j=i+1;j<P.length;j++){const q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<11000){g.strokeStyle=`rgba(${rgb},${.14*(1-d/11000)})`;g.lineWidth=.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}}}
+ addEventListener("resize",size);addEventListener("mousemove",e=>{const el=$("#glow");el.style.left=e.clientX+"px";el.style.top=e.clientY+"px"});
+ size();colors();frame();return{colors}})();
+
+/* ===== mini mode ===== */
+function setMini(on,resize=true){document.body.classList.toggle("mini",on);try{localStorage.setItem("ds_mini",on?"1":"0")}catch(e){}
+ if(resize){try{on?window.resizeTo(470,470):window.resizeTo(1100,720)}catch(e){}}}
+$("#miniBtn").onclick=()=>setMini(true);$("#miniOff").onclick=()=>setMini(false);
+
+/* ===== smart RAM ===== */
+function renderRam(){if(!S||!S.ram)return;const r=S.ram;$("#ramRec").textContent=t("ram_rec")+": "+(r.recMB/1024).toFixed(1)+" GB";$("#ramWhy").textContent=r.reason;
+ $("#autoRam").classList.toggle("on",!!S.settings.autoRam);$("#optJvm").classList.toggle("on",!S.settings.noOptJvm);$("#ram").disabled=!!S.settings.autoRam}
+$("#ramApply").onclick=()=>{const r=$("#ram");r.value=Math.min(+r.max,S.ram.recMB);$("#ramv").textContent=(r.value/1024).toFixed(1)+" GB";scheduleSave()};
+$("#optJvm").onclick=e=>{e.target.classList.toggle("on");S.settings.noOptJvm=!e.target.classList.contains("on");scheduleSave()};
+$("#autoRam").onclick=e=>{e.target.classList.toggle("on");S.settings.autoRam=e.target.classList.contains("on");$("#ram").disabled=S.settings.autoRam;scheduleSave()};
+
+/* ===== crash report ===== */
+let crashShown="";
+function renderCrash(c){const box=$("#crashCard");if(!c){box.style.display="none";crashShown="";return}
+ box.style.display="block";const key=c.title+c.time;if(key===crashShown)return;crashShown=key;
+ $("#crTitle").textContent=c.title;$("#crCause").textContent=c.cause;$("#crFix").textContent=c.fix;$("#crDetail").textContent=c.detail||"";box._rep=c}
+$("#crCopy").onclick=()=>{const c=$("#crashCard")._rep;if(!c)return;const txt=`${c.title}\n${c.cause}\n${c.fix}\nexit code ${c.code}${c.file?"\n"+c.file:""}\n\n${c.detail}`;navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast(t("copied")))};
+$("#crOpen").onclick=()=>api("crash/open");
+$("#crClose").onclick=async()=>{await post("crash/dismiss");renderCrash(null)};
+
+/* ===== client jar info ===== */
+async function loadJar(){try{const j=await api("client");const el=$("#jarInfo");if(!j.installed&&!j.found&&!j.embedded){el.textContent=t("jar_none");return}
+ el.innerHTML=(j.embedded?`${t("jar_emb")}: <b>${j.embedded}</b><br>`:"")+(j.installed?`${t("jar_inst")}: <b>${j.installed}</b> · ${mb(j.size)} · ${j.time||""}<br>`:"")+(j.found?`${t("jar_found")}: <b>${j.found}</b><br>`:"")+t("jar_same")}catch(e){}}
+
+document.addEventListener("mousemove",e=>{const c=e.target.closest&&e.target.closest(".card");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}});
+(async()=>{S=await api("state");stages=S.stages;st=S.status;lang=S.settings.lang||"ru";$("#ver").textContent=S.version;fillSettings();applyLang();loadMods();poll();try{if(localStorage.getItem("ds_mini")==="1")setMini(true)}catch(e){}})();
+document.addEventListener("contextmenu",e=>{if(!e.target.closest(".console,.logview,.path,input"))e.preventDefault()});
+</script>
+</body>
+</html>
