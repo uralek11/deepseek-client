@@ -5,6 +5,7 @@
 # DeepSeek Client
 
 **Кастомный лаунчер для Minecraft-клиента DeepSeek (Fabric)**
+новости чит клента и бета тесты только в нашем тгк https://t.me/deepseek_Client_2026
 
 [![Downloads](https://img.shields.io/github/downloads/uralek11/deepseek-client/total?style=for-the-badge&color=2ea44f)](../../releases)
 [![Latest release](https://img.shields.io/github/v/release/uralek11/deepseek-client?style=for-the-badge)](../../releases/latest)
