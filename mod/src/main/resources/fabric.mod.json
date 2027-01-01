@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "deepseek",
+  "version": "1.0.0",
+  "name": "DeepSeek Client",
+  "description": "",
+  "authors": [],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "sg.ec.DeepSeekClient"
+    ]
+  },
+  "mixins": [
+    "deepseek.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "~26.2",
+    "java": ">=25"
+  },
+  "accessWidener": "deepseek.classtweaker"
+}

@@ -1,0 +1,474 @@
+[
+  {
+    "name": "Abominable Blade",
+    "model": "abominableblade"
+  },
+  {
+    "name": "Abominable Greatsaber",
+    "model": "abominablegreatsaber"
+  },
+  {
+    "name": "Abominable Scythe",
+    "model": "abominablescythe"
+  },
+  {
+    "name": "Acid Demon",
+    "model": "aciddemon"
+  },
+  {
+    "name": "Amethyst Shuriken",
+    "model": "amethyst_shuriken"
+  },
+  {
+    "name": "Ancient Royal Greatsword",
+    "model": "ancient_royal_great_sword"
+  },
+  {
+    "name": "Aquantic Sacred Blade",
+    "model": "aquantic_sacred_blade"
+  },
+  {
+    "name": "Aquantic Trident",
+    "model": "aquantictrident"
+  },
+  {
+    "name": "Arcanethyst",
+    "model": "arcanethyst"
+  },
+  {
+    "name": "Ashura Blade",
+    "model": "ashura_blade"
+  },
+  {
+    "name": "Awakened Lichblade",
+    "model": "awakened_lichblade"
+  },
+  {
+    "name": "Blood Edge",
+    "model": "bloodedge"
+  },
+  {
+    "name": "Bloody Death",
+    "model": "bloodydeath"
+  },
+  {
+    "name": "Bramblethorn",
+    "model": "bramblethorn"
+  },
+  {
+    "name": "Brimstone Claymore",
+    "model": "brimstone_claymore"
+  },
+  {
+    "name": "Carian Sword",
+    "model": "cariansword"
+  },
+  {
+    "name": "Chrono Blade",
+    "model": "chrono_blade"
+  },
+  {
+    "name": "Corrupted Mythic Blade",
+    "model": "corruptedmythicblade"
+  },
+  {
+    "name": "Creation Splitter",
+    "model": "creationsplitter"
+  },
+  {
+    "name": "Crescent Rose",
+    "model": "crescentrose"
+  },
+  {
+    "name": "Cyber Katana",
+    "model": "cyberkatana"
+  },
+  {
+    "name": "Cyber Mantis Blade",
+    "model": "cybermantisblade"
+  },
+  {
+    "name": "Cybernetic Katana",
+    "model": "cybernetickatana"
+  },
+  {
+    "name": "Cybernetic Knife",
+    "model": "cyberneticknife"
+  },
+  {
+    "name": "Cybernetic Sawblade",
+    "model": "cyberneticsawblade"
+  },
+  {
+    "name": "Cyber Sword",
+    "model": "cybersword"
+  },
+  {
+    "name": "Dainsleif",
+    "model": "dainsleif"
+  },
+  {
+    "name": "Dark Blade",
+    "model": "dark_blade"
+  },
+  {
+    "name": "Dark Cleaver",
+    "model": "dark_cleaver"
+  },
+  {
+    "name": "Death Knight Dagger",
+    "model": "death_knight_dagger"
+  },
+  {
+    "name": "Death Knight Sword",
+    "model": "death_knight_sword"
+  },
+  {
+    "name": "Demigod's Unholy Blade",
+    "model": "demigodsunholyblade"
+  },
+  {
+    "name": "Demigod's Unholy Halberd",
+    "model": "demigodsunholyhalberd"
+  },
+  {
+    "name": "Demonic Blade",
+    "model": "demonicblade"
+  },
+  {
+    "name": "Demonic Cleaver",
+    "model": "demoniccleaver"
+  },
+  {
+    "name": "Demon Lord's Great Axe",
+    "model": "demonlordsgreataxe"
+  },
+  {
+    "name": "Demon Lord's Sword",
+    "model": "demonlordsword"
+  },
+  {
+    "name": "Divine Justice",
+    "model": "divine_justice"
+  },
+  {
+    "name": "Divine Reaper",
+    "model": "divine_reaper"
+  },
+  {
+    "name": "Divine Axe Rhitta",
+    "model": "divineaxerhitta"
+  },
+  {
+    "name": "Divine Punisher",
+    "model": "divinepunisher"
+  },
+  {
+    "name": "Dragon Slaying Blade",
+    "model": "dragonslayingblade"
+  },
+  {
+    "name": "Edge of the Astral Plane",
+    "model": "edgeoftheastralplane"
+  },
+  {
+    "name": "Emberblade",
+    "model": "emberblade"
+  },
+  {
+    "name": "Enigma",
+    "model": "enigma"
+  },
+  {
+    "name": "Epic Sword",
+    "model": "epicsword"
+  },
+  {
+    "name": "Estoc",
+    "model": "estoc"
+  },
+  {
+    "name": "Excalibur",
+    "model": "excalibur"
+  },
+  {
+    "name": "Fallen God Spear",
+    "model": "fallengodspear"
+  },
+  {
+    "name": "Fallen God Sword",
+    "model": "fallengodsword"
+  },
+  {
+    "name": "Floral Longsword",
+    "model": "floral_longsword"
+  },
+  {
+    "name": "Floral Sabre",
+    "model": "floral_sabre"
+  },
+  {
+    "name": "Forest Guardian Glaive",
+    "model": "forest_guardian_glaive"
+  },
+  {
+    "name": "Frost Axe",
+    "model": "frostaxe"
+  },
+  {
+    "name": "Frostblade",
+    "model": "frostblade"
+  },
+  {
+    "name": "Frost Scythe",
+    "model": "frostscythe"
+  },
+  {
+    "name": "Green Scythe",
+    "model": "greenscythe"
+  },
+  {
+    "name": "Hearthflame",
+    "model": "hearthflame"
+  },
+  {
+    "name": "Hero Sword",
+    "model": "herosword"
+  },
+  {
+    "name": "Holy Moonlight Sword",
+    "model": "holymoonlightsword"
+  },
+  {
+    "name": "Hornet's Needle",
+    "model": "hornetsneedle"
+  },
+  {
+    "name": "Ice Whisper",
+    "model": "icewhisper"
+  },
+  {
+    "name": "Jade Halberd",
+    "model": "jadehalberd"
+  },
+  {
+    "name": "Katana",
+    "model": "katana"
+  },
+  {
+    "name": "Legendary Sword",
+    "model": "legendarysword"
+  },
+  {
+    "name": "Longsword",
+    "model": "longsword"
+  },
+  {
+    "name": "Masamune",
+    "model": "masamune"
+  },
+  {
+    "name": "Mjolnir",
+    "model": "mjolnir"
+  },
+  {
+    "name": "Molten Blade",
+    "model": "moltenblade"
+  },
+  {
+    "name": "Molten Sword",
+    "model": "moltensword"
+  },
+  {
+    "name": "Muramasa",
+    "model": "muramasa"
+  },
+  {
+    "name": "Mystical Spellblade",
+    "model": "mysticalspellblade"
+  },
+  {
+    "name": "Mythic Blade",
+    "model": "mythicblade"
+  },
+  {
+    "name": "Partisan",
+    "model": "partisan"
+  },
+  {
+    "name": "Pharaoh's Treasure",
+    "model": "pharaohs_treasure"
+  },
+  {
+    "name": "Phoenix Grace",
+    "model": "pheonixgrace"
+  },
+  {
+    "name": "Powerfuse Hammer",
+    "model": "powerfusehammer"
+  },
+  {
+    "name": "Powerfuse Sword",
+    "model": "powerfusesword"
+  },
+  {
+    "name": "Requiem of Hell",
+    "model": "requiem_of_hell"
+  },
+  {
+    "name": "Ribbon Cleaver",
+    "model": "ribboncleaver"
+  },
+  {
+    "name": "Righteous Relic",
+    "model": "righteous_relic"
+  },
+  {
+    "name": "Rivers of Blood",
+    "model": "riversofblood"
+  },
+  {
+    "name": "Royal Chakram",
+    "model": "royalchakram"
+  },
+  {
+    "name": "Royal Rapier",
+    "model": "royalrapier"
+  },
+  {
+    "name": "Sabre",
+    "model": "sabre"
+  },
+  {
+    "name": "Scissor Blade",
+    "model": "scissorblade"
+  },
+  {
+    "name": "Sculk Cleaver",
+    "model": "sculkcleaver"
+  },
+  {
+    "name": "Sculk Scythe",
+    "model": "sculkscythe"
+  },
+  {
+    "name": "Sculk Sword",
+    "model": "sculksword"
+  },
+  {
+    "name": "Sentinel's Will",
+    "model": "sentinels_will"
+  },
+  {
+    "name": "Silverine Blade",
+    "model": "silverine_blade"
+  },
+  {
+    "name": "Soul Claws",
+    "model": "soulclaws"
+  },
+  {
+    "name": "Soul Edge",
+    "model": "souledge"
+  },
+  {
+    "name": "Soul Harvester",
+    "model": "soulharvester"
+  },
+  {
+    "name": "Soul Render",
+    "model": "soulrender"
+  },
+  {
+    "name": "Soul Stealer",
+    "model": "soulstealer"
+  },
+  {
+    "name": "Soul Collector",
+    "model": "soul_collector"
+  },
+  {
+    "name": "Soul Devourer",
+    "model": "soul_devourer"
+  },
+  {
+    "name": "Star's Edge",
+    "model": "stars_edge"
+  },
+  {
+    "name": "Steel Sword",
+    "model": "steelsword"
+  },
+  {
+    "name": "Stop Sign",
+    "model": "stop_sign"
+  },
+  {
+    "name": "Stormbringer",
+    "model": "stormbringer"
+  },
+  {
+    "name": "Storm's Edge",
+    "model": "storms_edge"
+  },
+  {
+    "name": "Sunbreak",
+    "model": "sunbreak"
+  },
+  {
+    "name": "Tengen's Blade",
+    "model": "tengensblade"
+  },
+  {
+    "name": "Terrablade",
+    "model": "terrablade"
+  },
+  {
+    "name": "Thousand Demon Daggers",
+    "model": "thousanddemondaggers"
+  },
+  {
+    "name": "Thunderbrand",
+    "model": "thunderbrand"
+  },
+  {
+    "name": "Thunderbringer",
+    "model": "thunderbringer"
+  },
+  {
+    "name": "Toxic Longsword",
+    "model": "toxic_longsword"
+  },
+  {
+    "name": "Vampiric Needle",
+    "model": "vampiricneedle"
+  },
+  {
+    "name": "Wakizashi",
+    "model": "wakizashi"
+  },
+  {
+    "name": "Watcher Claymore",
+    "model": "watcher_claymore"
+  },
+  {
+    "name": "Watching Warglaive",
+    "model": "watching_warglaive"
+  },
+  {
+    "name": "Waxweaver",
+    "model": "waxweaver"
+  },
+  {
+    "name": "Whisperwind",
+    "model": "whisperwind"
+  },
+  {
+    "name": "Wickpiercer",
+    "model": "wickpiercer"
+  },
+  {
+    "name": "Yoru",
+    "model": "yoru"
+  }
+]

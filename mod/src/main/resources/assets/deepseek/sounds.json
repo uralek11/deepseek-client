@@ -1,0 +1,421 @@
+{
+  "ambience.rain": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/rain",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.snow": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/snow",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.forest.morning": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/mambience/forest/morning1",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/morning2",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/morning3",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/morning4",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/morning5",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/morning6",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/morning7",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/morning8",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.forest.day": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/mambience/forest/day1",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day2",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day3",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day4",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day5",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day6",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day7",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day8",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/day9",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/daya",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.forest.evening": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/mambience/forest/evening1",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/evening2",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/evening3",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/evening4",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/evening5",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/evening6",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.forest.night": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/mambience/forest/night1",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/night2",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/night3",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/night4",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/night5",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/forest/night6",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.forest.bird": {
+    "sounds": [
+      "deepseek:ambience/mambience/forest/bird/bird1",
+      "deepseek:ambience/mambience/forest/bird/bird2",
+      "deepseek:ambience/mambience/forest/bird/bird3",
+      "deepseek:ambience/mambience/forest/bird/bird4",
+      "deepseek:ambience/mambience/forest/bird/bird5",
+      "deepseek:ambience/mambience/forest/bird/bird6",
+      "deepseek:ambience/mambience/forest/bird/bird7",
+      "deepseek:ambience/mambience/forest/bird/bird8",
+      "deepseek:ambience/mambience/forest/bird/blue_bird1",
+      "deepseek:ambience/mambience/forest/bird/blue_bird2",
+      "deepseek:ambience/mambience/forest/bird/blue_bird3",
+      "deepseek:ambience/mambience/forest/bird/chickadee1",
+      "deepseek:ambience/mambience/forest/bird/chickadee2",
+      "deepseek:ambience/mambience/forest/bird/chickadee3",
+      "deepseek:ambience/mambience/forest/bird/chickadee4",
+      "deepseek:ambience/mambience/forest/bird/cuckoo",
+      "deepseek:ambience/mambience/forest/bird/deep_birds1",
+      "deepseek:ambience/mambience/forest/bird/deep_birds2",
+      "deepseek:ambience/mambience/forest/bird/deep_birds3",
+      "deepseek:ambience/mambience/forest/bird/deep_birds4",
+      "deepseek:ambience/mambience/forest/bird/deep_birds5",
+      "deepseek:ambience/mambience/forest/bird/leaf_warbler1",
+      "deepseek:ambience/mambience/forest/bird/leaf_warbler2",
+      "deepseek:ambience/mambience/forest/bird/mockingbird1",
+      "deepseek:ambience/mambience/forest/bird/mockingbird2",
+      "deepseek:ambience/mambience/forest/bird/mockingbird3",
+      "deepseek:ambience/mambience/forest/bird/mockingbird4",
+      "deepseek:ambience/mambience/forest/bird/mockingbird5",
+      "deepseek:ambience/mambience/forest/bird/mockingbird6",
+      "deepseek:ambience/mambience/forest/bird/mockingbird7",
+      "deepseek:ambience/mambience/forest/bird/shrike1",
+      "deepseek:ambience/mambience/forest/bird/shrike2",
+      "deepseek:ambience/mambience/forest/bird/woodpecker1",
+      "deepseek:ambience/mambience/forest/bird/woodpecker2",
+      "deepseek:ambience/mambience/forest/bird/woodpecker3"
+    ]
+  },
+  "ambience.forest.wind": {
+    "sounds": [
+      "deepseek:ambience/mambience/forest/wind1",
+      "deepseek:ambience/mambience/forest/wind2",
+      "deepseek:ambience/mambience/forest/wind3",
+      "deepseek:ambience/mambience/forest/wind4",
+      "deepseek:ambience/mambience/forest/wind5"
+    ]
+  },
+  "ambience.water.river": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/river/stream1",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/river/stream2",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/river/stream3",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/river/stream4",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/river/stream5",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/river/stream6",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/river/stream7",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.water.ocean": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea1",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea2",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea3",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea4",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea5",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea6",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea7",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea8",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/sea9",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/seaa",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/seaside/seab",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.water.coast_bird": {
+    "sounds": [
+      "deepseek:ambience/mambience/seaside/coastbird1",
+      "deepseek:ambience/mambience/seaside/coastbird2",
+      "deepseek:ambience/mambience/seaside/coastbird3",
+      "deepseek:ambience/mambience/seaside/coastbird4",
+      "deepseek:ambience/mambience/seaside/coastbird5",
+      "deepseek:ambience/mambience/seaside/coastbird6",
+      "deepseek:ambience/mambience/seaside/coastbird7",
+      "deepseek:ambience/mambience/seaside/gull1",
+      "deepseek:ambience/mambience/seaside/gull2",
+      "deepseek:ambience/mambience/seaside/gull3"
+    ]
+  },
+  "ambience.nether.fx": {
+    "sounds": [
+      "deepseek:ambience/mambience/hell/hellp1",
+      "deepseek:ambience/mambience/hell/hellp2",
+      "deepseek:ambience/mambience/hell/hellp3",
+      "deepseek:ambience/mambience/hell/hellp4",
+      "deepseek:ambience/mambience/hell/hellp5",
+      "deepseek:ambience/mambience/hell/hellp6",
+      "deepseek:ambience/mambience/hell/hellp7",
+      "deepseek:ambience/mambience/hell/hellq1",
+      "deepseek:ambience/mambience/hell/hellq2",
+      "deepseek:ambience/mambience/hell/hellq3",
+      "deepseek:ambience/mambience/hell/hellq4",
+      "deepseek:ambience/mambience/hell/hellq5",
+      "deepseek:ambience/mambience/hell/hellq6",
+      "deepseek:ambience/mambience/hell/hellq7",
+      "deepseek:ambience/mambience/hell/hellq8",
+      "deepseek:ambience/mambience/hell/hellx1",
+      "deepseek:ambience/mambience/hell/hellx2",
+      "deepseek:ambience/mambience/hell/hellx3",
+      "deepseek:ambience/mambience/hell/hellx4",
+      "deepseek:ambience/mambience/hell/hellx5",
+      "deepseek:ambience/mambience/hell/hellx6"
+    ]
+  },
+  "ambience.nether.wind": {
+    "sounds": [
+      "deepseek:ambience/mambience/hell/wind1",
+      "deepseek:ambience/mambience/hell/wind2",
+      "deepseek:ambience/mambience/hell/wind3",
+      "deepseek:ambience/mambience/hell/wind4",
+      "deepseek:ambience/mambience/hell/wind5",
+      "deepseek:ambience/mambience/hell/wind6",
+      "deepseek:ambience/mambience/hell/wind7",
+      "deepseek:ambience/mambience/hell/wind8",
+      "deepseek:ambience/mambience/hell/wind9",
+      "deepseek:ambience/mambience/hell/winda",
+      "deepseek:ambience/mambience/hell/windb",
+      "deepseek:ambience/mambience/hell/windc",
+      "deepseek:ambience/mambience/hell/windd",
+      "deepseek:ambience/mambience/hell/winde"
+    ]
+  },
+  "ambience.nether.explosion": {
+    "sounds": [
+      "deepseek:ambience/mambience/hell/expl1",
+      "deepseek:ambience/mambience/hell/expl2",
+      "deepseek:ambience/mambience/hell/expl3",
+      "deepseek:ambience/mambience/hell/expl4",
+      "deepseek:ambience/mambience/hell/expl5",
+      "deepseek:ambience/mambience/hell/expl6",
+      "deepseek:ambience/mambience/hell/expl7"
+    ]
+  },
+  "ambience.nether.whisper": {
+    "sounds": [
+      "deepseek:ambience/mambience/hell/wisper1",
+      "deepseek:ambience/mambience/hell/wisper2",
+      "deepseek:ambience/mambience/hell/wisper7",
+      "deepseek:ambience/mambience/hell/wisper8"
+    ]
+  },
+  "ambience.nether.heartbeat": {
+    "sounds": [
+      "deepseek:ambience/mambience/hell/heartbeat"
+    ]
+  },
+  "ambience.nether.souls": {
+    "sounds": [
+      "deepseek:ambience/mambience/hell/soul1",
+      "deepseek:ambience/mambience/hell/soul2",
+      "deepseek:ambience/mambience/hell/soul3",
+      "deepseek:ambience/mambience/hell/soul4"
+    ]
+  },
+  "ambience.end.void": {
+    "sounds": [
+      {
+        "name": "deepseek:ambience/mambience/end/loop1",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/end/loop2",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/end/loop3",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/end/loop4",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/end/loop5",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/end/loop6",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/end/loop7",
+        "stream": true
+      },
+      {
+        "name": "deepseek:ambience/mambience/end/loop8",
+        "stream": true
+      }
+    ]
+  },
+  "ambience.end.distant": {
+    "sounds": [
+      "deepseek:ambience/mambience/end/dragon1",
+      "deepseek:ambience/mambience/end/dragon2",
+      "deepseek:ambience/mambience/end/dragon3",
+      "deepseek:ambience/mambience/end/dragon4",
+      "deepseek:ambience/mambience/end/dragon5",
+      "deepseek:ambience/mambience/end/dragon6",
+      "deepseek:ambience/mambience/end/dragon7",
+      "deepseek:ambience/mambience/end/dragon8",
+      "deepseek:ambience/mambience/end/dragon9"
+    ]
+  }
+}
+
