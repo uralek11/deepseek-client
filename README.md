@@ -8,10 +8,6 @@
 
 **Новости чит-клиента и бета-тесты — в нашем ТГК: https://t.me/deepseek_Client_2026**
 
-
-
-**новости чит клента и бета тесты только в нашем тгк https://t.me/deepseek_Client_2026**
-
 [![Downloads](https://img.shields.io/github/downloads/uralek11/deepseek-client/total?style=for-the-badge&color=2ea44f)](../../releases)
 [![Latest release](https://img.shields.io/github/v/release/uralek11/deepseek-client?style=for-the-badge)](../../releases/latest)
 [![License](https://img.shields.io/badge/license-free%20to%20use-2ea44f?style=for-the-badge)](#лицензия)
@@ -28,11 +24,9 @@
 У лаунчера своя файловая система (папки логов, модов, версий), автоматическая
 загрузка нужных файлов Minecraft/Fabric и приятный интерфейс — всё в одном `.exe`.
 
-В этом репозитории публикуется исходный код лаунчера (на Go) **и исходный код
-самого мода** (`mod/`) — всё, что относится непосредственно к DeepSeek Client.
-Сторонние вендорные зависимости (Baritone, Meteor Client и т.д., подключаемые
-как обычные библиотеки, а не как собственный код проекта) в исходники не
-включены — это отдельные open-source проекты со своими репозиториями.
+В этом репозитории публикуется **полный исходный код**: и лаунчера (на Go, папка
+`launcher/`), и самого мода (папка `mod/`) — все Java-классы и ресурсы, из
+которых собирается `deepseek-client.jar`.
 
 ## 📦 Как запустить
 
@@ -72,8 +66,7 @@ GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o DeepSeekLau
 ```
 
 **Мод:** проект в `mod/` — стандартный Fabric/Gradle-проект. Собирается через
-`./gradlew build` (нужны также зависимости, не входящие в этот репозиторий —
-см. раздел выше).
+`./gradlew build`.
 
 ## Лицензия
 
